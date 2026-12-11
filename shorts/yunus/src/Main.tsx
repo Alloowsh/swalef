@@ -11,7 +11,6 @@ import {
 } from 'remotion';
 
 export const FPS = 30;
-export const TOTAL_SEC = 36;
 
 const fontFaces = `
 @font-face{font-family:'Amiri';src:url('${staticFile('amiri.woff2')}') format('woff2');font-weight:700;}
@@ -27,24 +26,25 @@ type Phrase = {words: Word[]; verse?: string};
 
 const W = (t: string, s: number, e: number): Word => ({t, s, e});
 
-const PHRASES: Phrase[] = [
-  {words: [W('تخيّل', 0.14, 0.56), W('أنك', 0.64, 1.04), W('في', 1.12, 1.28), W('ظلامٍ', 1.36, 1.92), W('تام…', 2, 2.8)]},
-  {words: [W('ظُلمةِ', 3.12, 3.52), W('الليل،', 3.6, 4.28), W('وظُلمةِ', 4.48, 5.04), W('البحر،', 5.12, 5.88), W('وظُلمةِ', 6.16, 6.88), W('بطنِ', 6.96, 7.2), W('الحوت', 7.28, 8.32)]},
-  {words: [W('هذا', 8.8, 9.04), W('ما', 9.12, 9.2), W('عاشه', 9.28, 9.68), W('نبيُّ', 9.76, 10.08), W('الله', 10.12, 10.48), W('يونسُ', 10.64, 10.96), W('عليه', 11.04, 11.36), W('السلام', 11.4, 12.2)]},
-  {words: [W('لم', 12.48, 12.64), W('يكن', 12.72, 12.96), W('معه', 13.08, 13.36), W('أحد…', 13.44, 13.92), W('إلا', 14.4, 14.64), W('الله', 14.68, 15.12)]},
-  {words: [W('فنادى', 15.68, 16.16), W('بكلماتٍ', 16.24, 16.96), W('قليلة', 17.04, 17.52)]},
-  {
-    verse: 'سورة الأنبياء ـ ٨٧',
-    words: [W('لَا', 18.41, 18.48), W('إِلَٰهَ', 18.56, 19.04), W('إِلَّا', 19.12, 19.44), W('أَنتَ', 19.52, 19.84), W('سُبْحَانَكَ', 19.92, 20.8), W('إِنِّي', 21.12, 21.6), W('كُنتُ', 21.76, 22.16), W('مِنَ', 22.24, 22.32), W('الظَّالِمِينَ', 22.4, 23.56)],
-  },
-  {words: [W('فقال', 23.84, 24.16), W('الله', 24.24, 24.72)]},
-  {
-    verse: 'سورة الأنبياء ـ ٨٨',
-    words: [W('فَاسْتَجَبْنَا', 25.12, 25.84), W('لَهُ', 25.92, 26.32), W('وَنَجَّيْنَاهُ', 26.48, 27.28), W('مِنَ', 27.36, 27.44), W('الْغَمِّ', 27.52, 28.4), W('وَكَذَٰلِكَ', 28.6, 29.28), W('نُنجِي', 29.36, 29.76), W('الْمُؤْمِنِينَ', 29.84, 30.64)],
-  },
-  {words: [W('احفظها…', 31.31, 32.08), W('فقد', 32.2, 32.32), W('تحتاجها', 32.4, 32.96), W('يومًا', 33.04, 33.76)]},
-  {words: [W('اكتبها', 33.8, 34.16), W('في', 34.2, 34.24), W('التعليقات', 34.28, 36)]},
-];
+import words from './words.json';
+const COUNTS = [5, 7, 8, 6, 3, 9, 2, 8, 4, 3];
+const VERSES: Record<number, string> = {5: 'سورة الأنبياء ـ ٨٧', 7: 'سورة الأنبياء ـ ٨٨'};
+const clean = (w: {text: string; type: string}) => w.type === 'word' && !/^\[.*\]$/.test(w.text);
+const ALL: Word[] = (words as {text: string; type: string; start: number; end: number}[])
+  .filter(clean)
+  .map((w) => W(w.text.replace(/[.:]$/, ''), w.start, w.end));
+const PHRASES: Phrase[] = (() => {
+  const out: Phrase[] = [];
+  let k = 0;
+  COUNTS.forEach((c, i) => {
+    out.push({words: ALL.slice(k, k + c), verse: VERSES[i]});
+    k += c;
+  });
+  if (k !== ALL.length) throw new Error(`word count mismatch ${k} vs ${ALL.length}`);
+  return out;
+})();
+const PS = (i: number) => PHRASES[i].words[0].s;
+export const TOTAL_SEC = Math.ceil(ALL[ALL.length - 1].e + 0.9);
 
 // ---------- backgrounds ----------
 const Waves: React.FC<{t: number; color: string; y: number; amp: number; speed: number; opacity: number}> = ({t, color, y, amp, speed, opacity}) => {
@@ -71,7 +71,7 @@ const Rain: React.FC<{t: number; opacity: number}> = ({t, opacity}) => (
 const StormScene: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / FPS;
-  const flashes = [3.1, 4.5, 6.15];
+  const flashes = [PHRASES[1].words[0].s, PHRASES[1].words[2].s, PHRASES[1].words[4].s];
   const flash = Math.max(...flashes.map((s) => interpolate(t, [s, s + 0.06, s + 0.45], [0, 0.55, 0], clamp)));
   const zoom = interpolate(f, [0, s2f(8.6)], [1, 1.12], clamp);
   return (
@@ -108,7 +108,7 @@ const Whale: React.FC = () => (
 const DeepScene: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / FPS;
-  const dur = s2f(6.9);
+  const dur = s2f(PS(4) - PS(2));
   const x = interpolate(f, [0, dur], [1350, 380], clamp);
   const dark = interpolate(f, [s2f(4), dur], [0, 0.85], clamp);
   return (
@@ -238,7 +238,7 @@ const Caption: React.FC<{p: Phrase}> = ({p}) => {
 
 const Title: React.FC = () => {
   const f = useCurrentFrame();
-  const o = interpolate(f, [0, 12, s2f(7.6), s2f(8.4)], [0, 1, 1, 0], clamp);
+  const o = interpolate(f, [0, 12, s2f(PS(2) - 1.2), s2f(PS(2) - 0.4)], [0, 1, 1, 0], clamp);
   return (
     <AbsoluteFill style={{alignItems: 'center', paddingTop: 230, opacity: o}}>
       <div dir="rtl" style={{fontFamily: 'Amiri', fontSize: 64, color: '#f1d79a', textShadow: '0 4px 20px #000'}}>
@@ -255,12 +255,12 @@ const Fade: React.FC<{dur: number; first: boolean; children: React.ReactNode}> =
   return <AbsoluteFill style={{opacity: o}}>{children}</AbsoluteFill>;
 };
 
-const SCENES: {from: number; to: number; el: React.ReactNode}[] = [
-  {from: 0, to: 8.8, el: <StormScene />},
-  {from: 8.6, to: 15.7, el: <DeepScene />},
-  {from: 15.5, to: 24.2, el: <LightScene start={15.5} grow={[40, 520]} rays={false} />},
-  {from: 24, to: 31.3, el: <LightScene start={24} grow={[480, 900]} rays />},
-  {from: 31.1, to: TOTAL_SEC, el: <DawnScene />},
+const SCENES = (): {from: number; to: number; el: React.ReactNode}[] => [
+  {from: 0, to: PS(2) - 0.1, el: <StormScene />},
+  {from: PS(2) - 0.3, to: PS(4) - 0.1, el: <DeepScene />},
+  {from: PS(4) - 0.3, to: PS(6) + 0.2, el: <LightScene start={0} grow={[40, 520]} rays={false} />},
+  {from: PS(6), to: PS(8) - 0.1, el: <LightScene start={0} grow={[480, 900]} rays />},
+  {from: PS(8) - 0.3, to: TOTAL_SEC, el: <DawnScene />},
 ];
 
 export const Main: React.FC = () => {
@@ -268,7 +268,7 @@ export const Main: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <style>{fontFaces}</style>
-      {SCENES.map((s, i) => {
+      {SCENES().map((s, i) => {
         const from = s2f(s.from);
         const dur = Math.min(s2f(s.to), durationInFrames) - from;
         return (
@@ -277,7 +277,7 @@ export const Main: React.FC = () => {
           </Sequence>
         );
       })}
-      <Sequence from={0} durationInFrames={s2f(8.6)}>
+      <Sequence from={0} durationInFrames={s2f(PS(2) - 0.2)}>
         <Title />
       </Sequence>
       {PHRASES.map((p, i) => {
