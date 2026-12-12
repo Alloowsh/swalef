@@ -23,6 +23,8 @@ import os
 import shutil
 import subprocess
 import sys
+import urllib.parse
+import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -94,6 +96,7 @@ class ReachEmployee:
         self.profile = cfg["roles"][role]
         self._blocked_channels = set(cfg.get("blocked_channels", []))
         self._blocked_actions = {tuple(x) for x in cfg.get("blocked_actions", [])}
+        self._public_only = set(cfg.get("public_only_channels", []))
 
     def allowed(self, channel: str, action: str) -> bool:
         if channel in _ADMIN_COMMANDS or channel in self._blocked_channels:
@@ -106,6 +109,10 @@ class ReachEmployee:
             timeout: int = DEFAULT_TIMEOUT, public_only: bool = False) -> ReachResult:
         if not self.allowed(channel, action):
             raise ReachError(f"الدور '{self.role}' غير مخوّل بـ {channel} {action}")
+        if channel == "oembed":
+            return oembed(action, args[0] if args else "", timeout=timeout)
+        # المنصات التي تعتمد على تسجيل الدخول تُقرأ عبر المسار العام فقط: لا Cookies ولا جلسات.
+        public_only = public_only or channel in self._public_only
         cmd = [channel, action, *args]
         if limit is not None:
             cmd += ["--limit", str(limit)]
@@ -133,6 +140,32 @@ def _to_result(channel: str, action: str, data: dict[str, Any]) -> ReachResult:
         error_message=err.get("message"),
         raw=data,
     )
+
+
+_OEMBED = {
+    "youtube": "https://www.youtube.com/oembed?format=json&url=",
+    "tiktok": "https://www.tiktok.com/oembed?url=",
+}
+
+
+def oembed(platform: str, url: str, timeout: int = 30) -> ReachResult:
+    """معلومات فيديو (العنوان، القناة، الصورة المصغّرة) من واجهة oEmbed الرسمية المجانية."""
+    if platform not in _OEMBED or not url.startswith("https://"):
+        raise ReachError(f"oembed يدعم {', '.join(_OEMBED)} مع رابط https")
+    req = urllib.request.Request(_OEMBED[platform] + urllib.parse.quote(url, safe=""),
+                                 headers={"User-Agent": "ai-empire-reach/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.loads(r.read().decode("utf-8"))
+    except Exception as e:  # noqa: BLE001
+        return ReachResult(False, "oembed", platform, error_code="UPSTREAM_BROKEN", error_message=str(e))
+    if not data.get("title"):
+        return ReachResult(False, "oembed", platform, error_code="NO_PUBLIC_DATA",
+                           error_message="المنصة لم تُرجع عنواناً أو ناشراً لهذا الرابط عبر oEmbed", raw=data)
+    item = {"title": data.get("title"), "url": url, "author": data.get("author_name"),
+            "published_at": None, "text": data.get("title"),
+            "thumbnail": data.get("thumbnail_url"), "author_url": data.get("author_url")}
+    return ReachResult(True, "oembed", platform, items=[item], backend="oembed", raw=data)
 
 
 def status() -> dict[str, Any]:

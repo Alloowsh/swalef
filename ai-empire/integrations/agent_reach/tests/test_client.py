@@ -47,3 +47,25 @@ def test_run_parses_output_and_strips_paid_keys(monkeypatch):
     assert "OPENAI_API_KEY" not in kwargs["env"]
     assert res.ok and res.summary() == [{"title": "t", "url": "u", "author": None,
                                          "published_at": None, "text": "x"}]
+
+
+def test_login_platforms_forced_to_public_web():
+    payload = {"ok": True, "items": []}
+    fake = mock.Mock(stdout=json.dumps(payload), stderr="", returncode=0)
+    with mock.patch.object(client, "_binary", return_value="agent-reach"), \
+         mock.patch.object(client.subprocess, "run", return_value=fake) as run:
+        client.ReachEmployee("trend_analyst").run("twitter", "search", "ai")
+    assert "--backend" in run.call_args[0][0]
+    assert run.call_args[0][0][run.call_args[0][0].index("--backend") + 1] == "public-web"
+
+
+def test_no_login_only_actions_in_roles():
+    cfg = client.load_roles()
+    for role in cfg["roles"].values():
+        assert "instagram" not in role["channels"]
+        assert role["channels"].get("twitter", []) in ([], ["search"])
+
+
+def test_oembed_rejects_unknown_platform():
+    with pytest.raises(client.ReachError):
+        client.oembed("instagram", "https://www.instagram.com/p/x")

@@ -10,16 +10,21 @@ ai-empire/integrations/agent_reach/install.sh          # تثبيت/تحديث �
 ai-empire/integrations/agent_reach/install.sh --check  # + فحص حيّ للمنصات
 ```
 
-يتبع السكربت `docs/install.md` الرسمي: `uv tool install` من ملف الإصدار على GitHub ثم `agent-reach setup`.
-⚠️ حزمة `agent-reach` على PyPI **ليست** هذا المشروع.
+ينزّل السكربت Agent Reach من المستودع الرسمي (`git clone`) ويثبّته، ويتأكد من yt-dlp وFFmpeg، ويضيف أداة Bilibili.
+⚠️ حزمة `agent-reach` على PyPI **ليست** هذا المشروع. السكربت نفسه محفوظ كـ Setup script في بيئة Claude السحابية
+فيعمل تلقائياً في كل جلسة جديدة.
 
 ## الموظفون والصلاحيات (`roles.json`)
 
 | الدور | الاستخدام | القنوات |
 |---|---|---|
-| `researcher` موظف البحث | جمع المصادر وقراءتها | web, github, youtube (+ترجمات), reddit, v2ex, linkedin |
-| `trend_analyst` محلل الترندات | رصد الصاعد | web, youtube, reddit, twitter, bilibili hot, v2ex hot, github, xueqiu |
-| `content_creator` صانع المحتوى | أفكار ومراجع | web, youtube (+ترجمات), reddit, instagram, facebook, twitter |
+| `researcher` موظف البحث | جمع المصادر وقراءتها | web, github, youtube (+ترجمات), reddit, v2ex, linkedin, oembed |
+| `trend_analyst` محلل الترندات | رصد الصاعد | web, youtube, reddit, twitter/facebook (بحث عام), bilibili, v2ex hot, github, xueqiu, oembed |
+| `content_creator` صانع المحتوى | أفكار ومراجع | web, youtube (+ترجمات), reddit, twitter/facebook (بحث عام), oembed |
+
+**بلا تسجيل دخول ولا Cookies:** X وFacebook وInstagram وLinkedIn تُستدعى دائماً بالمسار العام
+(`--backend public-web`، أي بحث Exa المجاني مقيّداً بنطاق المنصة). أُزيلت Instagram وأوامر X التي لا تعمل إلا بتسجيل دخول.
+`oembed youtube|tiktok <رابط>`: معلومات الفيديو من واجهة oEmbed الرسمية المجانية.
 
 ممنوع على كل الأدوار: أوامر الإدارة (login, configure, uninstall...)، قناة `xiaoyuzhou` و`youtube transcribe`
 (تحتاجان مفتاح Groq/OpenAI مدفوع). الغلاف يحذف `OPENAI_API_KEY` و`GROQ_API_KEY` من البيئة قبل الاستدعاء.
@@ -44,19 +49,19 @@ python3 ai-empire/integrations/agent_reach/client.py --status
 
 وكلاء Claude Code في المستودع يجدون التعليمات في `.claude/skills/ai-empire-reach/SKILL.md`.
 
-## نتيجة الفحص الفعلي (2026-12-12، بيئة Claude Code السحابية)
+## نتيجة الفحص الفعلي (2026-12-12، بيئة Claude Code السحابية بعد السماح بالمواقع)
 
-| المنصة | الحالة | السبب |
+| المنصة | الحالة | ملاحظة |
 |---|---|---|
-| GitHub بحث | ✅ يعمل | — |
-| GitHub قراءة مستودع | ❌ | رمز GitHub في هذه الجلسة مقيد بمستودع واحد |
-| YouTube | ❌ | `www.youtube.com` غير مسموح في شبكة البيئة |
-| بحث/قراءة الويب | ❌ | `mcp.exa.ai` و`r.jina.ai` غير مسموحين (خدمتان مجانيتان) |
-| Bilibili / V2EX | ❌ | `api.bilibili.com` و`www.v2ex.com` غير مسموحين |
-| Reddit / X / Instagram / Facebook / LinkedIn | ⏸️ لم تُضف | تحتاج تنزيل إضافة OpenCLI والمتصفح من `cloakbrowser.dev` (محجوب)؛ X/Instagram/Facebook تحتاج تسجيل دخول المستخدم |
-
-الإخفاقات سببها قيود شبكة البيئة السحابية، لا الأداة. على جهاز عادي أو بيئة تسمح بهذه النطاقات
-تعمل القنوات الافتراضية بلا تسجيل ولا مفاتيح. لإضافة قناة اختيارية: `agent-reach add reddit`.
+| بحث الويب (Exa) وقراءة الصفحات (Jina) | ✅ | الخطة المجانية لـ Exa قد ترجع RATE_LIMITED مؤقتاً |
+| V2EX، Bilibili (الرائج والبحث)، بحث GitHub | ✅ | — |
+| Facebook بحث، LinkedIn وظائف | ✅ | عبر المسار العام |
+| X بحث | ⚠️ | المسار العام قد لا يجد نتائج |
+| YouTube معلومات وبحث وترجمات (yt-dlp) | ❌ | يوتيوب يحظر خوادم السحابة ("Sign in to confirm you're not a bot") |
+| YouTube معلومات أساسية (oEmbed) | ✅ | العنوان والقناة والصورة المصغّرة |
+| TikTok (oEmbed) | ⚠️ | يُرجع مشغّل التضمين فقط بلا عنوان أو ناشر |
+| Instagram | ❌ | لا مسار عام في Agent Reach؛ يحتاج تسجيل دخول |
+| قراءة مستودعات GitHub | ❌ | صلاحية GitHub في الجلسة مقيدة بمستودع واحد |
 
 ## الاختبارات
 

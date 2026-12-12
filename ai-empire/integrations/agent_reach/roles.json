@@ -1,7 +1,8 @@
 {
-  "_comment": "صلاحيات موظفي AI EMPIRE على Agent Reach. قراءة فقط. لا قنوات تحتاج مفاتيح مدفوعة (xiaoyuzhou محذوفة لأنها تحتاج مفتاح Groq/OpenAI).",
+  "_comment": "صلاحيات موظفي AI EMPIRE على Agent Reach. قراءة فقط، أدوات مجانية فقط، بلا مفاتيح مدفوعة ولا Cookies ولا تسجيل دخول. القنوات في public_only_channels تُستدعى دائماً عبر المسار العام (--backend public-web) فلا تستخدم أي جلسة دخول. oembed: معلومات فيديو TikTok/YouTube عبر واجهة oEmbed الرسمية المجانية.",
   "blocked_channels": ["xiaoyuzhou"],
   "blocked_actions": [["youtube", "transcribe"]],
+  "public_only_channels": ["twitter", "facebook", "instagram", "linkedin"],
   "roles": {
     "researcher": {
       "title_ar": "موظف البحث",
@@ -12,7 +13,8 @@
         "youtube": ["search", "read", "subtitle"],
         "reddit": ["search", "read", "subreddit"],
         "v2ex": ["read", "node", "hot"],
-        "linkedin": ["jobs", "read"]
+        "linkedin": ["jobs", "read"],
+        "oembed": ["youtube", "tiktok"]
       }
     },
     "trend_analyst": {
@@ -22,11 +24,13 @@
         "web": ["search", "read"],
         "youtube": ["search", "read"],
         "reddit": ["search", "subreddit", "read"],
-        "twitter": ["search", "thread"],
+        "twitter": ["search"],
+        "facebook": ["search"],
         "bilibili": ["hot", "search"],
         "v2ex": ["hot"],
         "github": ["search"],
-        "xueqiu": ["hot_posts", "hot_stocks", "quote"]
+        "xueqiu": ["hot_posts", "hot_stocks", "quote"],
+        "oembed": ["youtube", "tiktok"]
       }
     },
     "content_creator": {
@@ -36,9 +40,9 @@
         "web": ["search", "read"],
         "youtube": ["search", "read", "subtitle"],
         "reddit": ["search", "read"],
-        "instagram": ["search", "profile", "posts"],
-        "facebook": ["search", "profile"],
-        "twitter": ["search", "thread"]
+        "facebook": ["search"],
+        "twitter": ["search"],
+        "oembed": ["youtube", "tiktok"]
       }
     }
   }
