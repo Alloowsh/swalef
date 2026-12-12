@@ -1,0 +1,45 @@
+{
+  "_comment": "صلاحيات موظفي AI EMPIRE على Agent Reach. قراءة فقط. لا قنوات تحتاج مفاتيح مدفوعة (xiaoyuzhou محذوفة لأنها تحتاج مفتاح Groq/OpenAI).",
+  "blocked_channels": ["xiaoyuzhou"],
+  "blocked_actions": [["youtube", "transcribe"]],
+  "roles": {
+    "researcher": {
+      "title_ar": "موظف البحث",
+      "purpose": "جمع المصادر وقراءتها والتحقق منها",
+      "channels": {
+        "web": ["search", "read"],
+        "github": ["search", "read"],
+        "youtube": ["search", "read", "subtitle"],
+        "reddit": ["search", "read", "subreddit"],
+        "v2ex": ["read", "node", "hot"],
+        "linkedin": ["jobs", "read"]
+      }
+    },
+    "trend_analyst": {
+      "title_ar": "محلل الترندات",
+      "purpose": "رصد المواضيع الصاعدة على المنصات",
+      "channels": {
+        "web": ["search", "read"],
+        "youtube": ["search", "read"],
+        "reddit": ["search", "subreddit", "read"],
+        "twitter": ["search", "thread"],
+        "bilibili": ["hot", "search"],
+        "v2ex": ["hot"],
+        "github": ["search"],
+        "xueqiu": ["hot_posts", "hot_stocks", "quote"]
+      }
+    },
+    "content_creator": {
+      "title_ar": "صانع المحتوى",
+      "purpose": "استلهام الأفكار وقراءة المراجع والترجمات النصية للفيديو",
+      "channels": {
+        "web": ["search", "read"],
+        "youtube": ["search", "read", "subtitle"],
+        "reddit": ["search", "read"],
+        "instagram": ["search", "profile", "posts"],
+        "facebook": ["search", "profile"],
+        "twitter": ["search", "thread"]
+      }
+    }
+  }
+}
