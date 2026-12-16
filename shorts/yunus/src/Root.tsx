@@ -1,6 +1,0 @@
-import React from 'react';
-import {Composition} from 'remotion';
-import {Main, FPS, TOTAL_SEC} from './Main';
-export const Root: React.FC = () => (
-  <Composition id="Yunus" component={Main} durationInFrames={Math.ceil(TOTAL_SEC * FPS)} fps={FPS} width={1080} height={1920} />
-);

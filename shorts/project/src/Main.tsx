@@ -12,24 +12,24 @@ import {
 
 export const FPS = 30;
 
-const fontFaces = `
+export const fontFaces = `
 @font-face{font-family:'Amiri';src:url('${staticFile('amiri.woff2')}') format('woff2');font-weight:700;}
 @font-face{font-family:'Cairo';src:url('${staticFile('cairo.woff2')}') format('woff2');font-weight:700;}
 `;
 
-const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const s2f = (s: number) => Math.round(s * FPS);
+export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+export const s2f = (s: number) => Math.round(s * FPS);
 
 // ---------- timeline (word timings from the ElevenLabs narration) ----------
-type Word = {t: string; s: number; e: number};
-type Phrase = {words: Word[]; verse?: string};
+export type Word = {t: string; s: number; e: number};
+export type Phrase = {words: Word[]; verse?: string};
 
-const W = (t: string, s: number, e: number): Word => ({t, s, e});
+export const W = (t: string, s: number, e: number): Word => ({t, s, e});
 
 import words from './words.json';
 const COUNTS = [5, 7, 8, 6, 3, 9, 2, 8, 4, 3];
 const VERSES: Record<number, string> = {5: 'سورة الأنبياء ـ ٨٧', 7: 'سورة الأنبياء ـ ٨٨'};
-const clean = (w: {text: string; type: string}) => w.type === 'word' && !/^\[.*\]$/.test(w.text);
+export const clean = (w: {text: string; type: string}) => w.type === 'word' && !/^\[.*\]$/.test(w.text);
 const ALL: Word[] = (words as {text: string; type: string; start: number; end: number}[])
   .filter(clean)
   .map((w) => W(w.text.replace(/[.:]$/, ''), w.start, w.end));
@@ -193,7 +193,7 @@ const DawnScene: React.FC = () => {
 };
 
 // ---------- captions ----------
-const Caption: React.FC<{p: Phrase}> = ({p}) => {
+export const Caption: React.FC<{p: Phrase}> = ({p}) => {
   const f = useCurrentFrame();
   const t = p.words[0].s - 0.15 + f / FPS;
   const start = p.words[0].s;
@@ -249,7 +249,7 @@ const Title: React.FC = () => {
   );
 };
 
-const Fade: React.FC<{dur: number; first: boolean; children: React.ReactNode}> = ({dur, first, children}) => {
+export const Fade: React.FC<{dur: number; first: boolean; children: React.ReactNode}> = ({dur, first, children}) => {
   const f = useCurrentFrame();
   const o = first ? interpolate(f, [dur - 12, dur], [1, 0], clamp) : interpolate(f, [0, 12], [0, 1], clamp);
   return <AbsoluteFill style={{opacity: o}}>{children}</AbsoluteFill>;
