@@ -115,7 +115,7 @@ export const KineticCaptions: React.FC<{phrases: CPhrase[]; highlight: string[];
             textShadow: '0 2px 10px rgba(0,0,0,0.8)',
           }}
         >
-          ﴿ {p.verse} ﴾
+          {p.verse?.startsWith('رواه') ? p.verse : `﴿ ${p.verse} ﴾`}
         </div>
       )}
     </AbsoluteFill>

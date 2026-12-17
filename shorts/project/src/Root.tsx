@@ -4,6 +4,7 @@ import {Main, FPS, TOTAL_SEC} from './Main';
 import {Ibrahim, IBRAHIM_SEC} from './Ibrahim';
 import {Musa, MUSA_SEC} from './Musa';
 import {MusaCine, MUSA_CINE_SEC} from './MusaCine';
+import {UthmanFilm, UTHMAN_SEC, U_FPS} from './UthmanFilm';
 import {MusaFilm, MUSA_FILM_SEC, FILM_FPS} from './MusaFilm';
 export const Root: React.FC = () => (
   <>
@@ -12,5 +13,6 @@ export const Root: React.FC = () => (
     <Composition id="Musa" component={Musa} durationInFrames={Math.ceil(MUSA_SEC * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="MusaCine" component={MusaCine} durationInFrames={Math.round(MUSA_CINE_SEC * 60)} fps={60} width={1080} height={1920} />
     <Composition id="MusaFilm" component={MusaFilm} durationInFrames={Math.round(MUSA_FILM_SEC * FILM_FPS)} fps={FILM_FPS} width={1080} height={1920} />
+    <Composition id="UthmanFilm" component={UthmanFilm} durationInFrames={Math.round(UTHMAN_SEC * U_FPS)} fps={U_FPS} width={1080} height={1920} />
   </>
 );
