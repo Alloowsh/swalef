@@ -14,3 +14,10 @@ Daily flow
    suggest today's outfit + place, and send it to the owner in Iraqi Arabic with recording tips
    (vertical 1080x1920, quiet room, phone at eye level, read slowly).
 2. When the owner sends the recordings: edit, QA, deliver, log, commit, push.
+
+## Free lip-sync recipe (approved test: Yusuf 2026-12-17)
+- Voice: one ElevenLabs speech take (~190 credits) — the only spend. Split intro/outro by word timings.
+- Base: the owner's existing narrator videos (`public/uthman/me-intro-raw.mp4`, `me-outro-raw.mp4`, 30fps).
+- `tools/lipsync.py base.mp4 part16k.wav out.mp4` (Wav2Lip GAN ONNX from HF bluefoxcreation/Wav2lip-Onnx, Haar face box; needs opencv-python-headless<5, onnxruntime, librosa).
+- `tools/enhance.py out.mp4 hd.mp4` (GFPGAN v1.4 ONNX from HF Meeperomi/GFPGANv1.4-onnx) restores sharp lips/teeth. ~2.5 min per 4s on CPU.
+- Outfit/place stays fixed (no paid portrait generation).
