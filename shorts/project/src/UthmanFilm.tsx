@@ -30,25 +30,26 @@ const PHRASES: CPhrase[] = [
   ph(outro.slice(4, 7)),
   ph(outro.slice(7, 10)),
 ];
-export const UTHMAN_SEC = Math.ceil((outro[outro.length - 1].e + 1.3) * 2) / 2;
+export const UTHMAN_SEC = 37.2;
 const HIGHLIGHT = ['بئرًا', 'الجنّة', 'الجَنَّةُ»', 'عثمانُ', 'عثمان', 'رُومَةَ', 'العُسْرَةِ', 'للمسلمين', 'لله', 'يضيعُ'];
 const XF = 0.5;
 
-type Shot = {src: string; from: number; to: number; push: [number, number]; grade: string};
+type Shot = {src: string; from: number; to: number; push: [number, number]; grade: string; xf?: number};
+const xfOf = (s: Shot) => s.xf ?? XF;
 const SHOTS: Shot[] = [
-  {src: 'uthman/nar-intro.mp4', from: 0, to: 3.9, push: [1.04, 1.0], grade: 'contrast(1.04)'},
-  {src: 'uthman/seg/dry.mp4', from: 3.9, to: 9.9, push: [1.0, 1.05], grade: 'contrast(1.08) saturate(0.95)'},
-  {src: 'uthman/seg/well.mp4', from: 9.9, to: 15.7, push: [1.0, 1.06], grade: 'contrast(1.05)'},
-  {src: 'uthman/seg/bucket.mp4', from: 15.7, to: 21.6, push: [1.0, 1.04], grade: 'contrast(1.05) saturate(1.05)'},
+  {src: 'uthman/nar-intro.mp4', from: 0, to: 4.0, push: [1.04, 1.0], grade: 'contrast(1.04)'},
+  {src: 'uthman/seg/dry.mp4', from: 4.0, to: 9.72, xf: 1.0, push: [1.0, 1.05], grade: 'contrast(1.08) saturate(0.95)'},
+  {src: 'uthman/seg/well.mp4', from: 9.72, to: 15.68, push: [1.0, 1.06], grade: 'contrast(1.05)'},
+  {src: 'uthman/seg/bucket.mp4', from: 15.68, to: 21.6, push: [1.0, 1.04], grade: 'contrast(1.05) saturate(1.05)'},
   {src: 'uthman/seg/camels.mp4', from: 21.6, to: OUTRO_AT, push: [1.0, 1.06], grade: 'contrast(1.06)'},
-  {src: 'uthman/nar-outro.mp4', from: OUTRO_AT, to: UTHMAN_SEC, push: [1.0, 1.03], grade: 'contrast(1.04)'},
+  {src: 'uthman/nar-outro.mp4', from: OUTRO_AT, to: UTHMAN_SEC, xf: 1.0, push: [1.0, 1.03], grade: 'contrast(1.04)'},
 ];
 
 const ShotLayer: React.FC<{s: Shot; first: boolean; last: boolean}> = ({s, first, last}) => {
-  const t = useTime() + s.from - (first ? 0 : XF);
+  const t = useTime() + s.from - (first ? 0 : xfOf(s));
   const p = interpolate(t, [s.from, s.to], [0, 1], {...CL, easing: ease});
   const scale = s.push[0] + (s.push[1] - s.push[0]) * p;
-  const fadeIn = first ? smooth(t, 0, 0.5) : smooth(t, s.from - XF, s.from);
+  const fadeIn = first ? smooth(t, 0, 0.5) : interpolate(t, [s.from - xfOf(s), s.from], [0, 1], CL);
   const fadeOut = last ? 1 - smooth(t, s.to - 1.2, s.to) : 1;
   return (
     <AbsoluteFill style={{opacity: fadeIn * fadeOut}}>
@@ -65,7 +66,7 @@ export const UthmanFilm: React.FC = () => {
     <AbsoluteFill style={{backgroundColor: '#07060a'}}>
       <style>{cineFonts}</style>
       {SHOTS.map((s, i) => {
-        const a = i === 0 ? 0 : s.from - XF;
+        const a = i === 0 ? 0 : s.from - xfOf(s);
         return (
           <Sequence key={s.src} from={Math.round(a * U_FPS)} durationInFrames={Math.round((s.to - a) * U_FPS)} layout="none">
             <ShotLayer s={s} first={i === 0} last={i === SHOTS.length - 1} />
