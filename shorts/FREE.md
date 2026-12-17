@@ -1,0 +1,16 @@
+# FREE MODE (owner's order 2026-12-17): spend ZERO credits
+
+Binding until the owner says otherwise. Overrides any paid step in STYLE.md, NARRATOR.md and DAILY.md.
+- NO paid calls at all: no ElevenLabs speech/video/image, no vidIQ image/video/voiceover, no Kling, no HeyGen.
+- The owner films himself on his phone (free, and truly real): intro + outro to camera, vertical,
+  a new outfit and a new place each time (log them in NARRATOR.md). He also records the whole narration audio.
+- Story visuals come only from free sources: the existing plate library (`public/clips`, `public/uthman/raw`)
+  re-cut with new crops/grades/directions, plus Remotion-made light, dust, water and text effects.
+  No primitive geometric shapes. If the library cannot cover a story without obvious repeats, say so to the owner.
+- Editing, captions (transcribe locally with whisper on CPU if needed), SFX (ffmpeg-synthesised), render and QA are all free.
+
+Daily flow
+1. 14:47 Baghdad: pick the next story, write the script (verified verses/hadith), split into INTRO / BODY / OUTRO,
+   suggest today's outfit + place, and send it to the owner in Iraqi Arabic with recording tips
+   (vertical 1080x1920, quiet room, phone at eye level, read slowly).
+2. When the owner sends the recordings: edit, QA, deliver, log, commit, push.
