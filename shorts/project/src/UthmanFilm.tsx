@@ -49,7 +49,7 @@ const ShotLayer: React.FC<{s: Shot; first: boolean; last: boolean}> = ({s, first
   const t = useTime() + s.from - (first ? 0 : xfOf(s));
   const p = interpolate(t, [s.from, s.to], [0, 1], {...CL, easing: ease});
   const scale = s.push[0] + (s.push[1] - s.push[0]) * p;
-  const fadeIn = first ? smooth(t, 0, 0.5) : interpolate(t, [s.from - xfOf(s), s.from], [0, 1], CL);
+  const fadeIn = first ? 1 : interpolate(t, [s.from - xfOf(s), s.from], [0, 1], CL);
   const fadeOut = last ? 1 - smooth(t, s.to - 1.2, s.to) : 1;
   return (
     <AbsoluteFill style={{opacity: fadeIn * fadeOut}}>
