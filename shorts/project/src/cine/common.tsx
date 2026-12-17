@@ -71,7 +71,7 @@ export const KineticCaptions: React.FC<{phrases: CPhrase[]; highlight: string[];
           textAlign: 'center',
           fontFamily: isVerse ? 'Amiri' : 'Cairo',
           fontWeight: isVerse ? 700 : 600,
-          fontSize: isVerse ? 84 : 66,
+          fontSize: isVerse ? 86 : 70,
           lineHeight: isVerse ? 1.8 : 1.55,
           letterSpacing: 0,
         }}
@@ -190,8 +190,10 @@ export const Bokeh: React.FC<{count: number; color: string; opacity: number; see
           const span = yMax - yMin + 200;
           const y = yMax + 100 - ((random(`${seed}y${i}`) * span + t * rise * (0.4 + depth)) % span);
           const x = random(`${seed}x${i}`) * 1080 + Math.sin(t * 0.35 + i * 1.3) * drift * (0.5 + depth);
-          const tw = 0.55 + 0.45 * Math.sin(t * 0.8 + i * 2.1);
-          return <circle key={i} cx={x} cy={y} r={r} fill={`url(#bk-${seed})`} opacity={tw * (0.35 + depth * 0.65)} />;
+          const tw = 0.8 + 0.2 * Math.sin(t * 0.5 + i * 2.1);
+          // fade in/out near the wrap edges so particles never pop
+          const edge = Math.max(0, Math.min(1, (y - (yMin - 100)) / 220, (yMax + 100 - y) / 220));
+          return <circle key={i} cx={x} cy={y} r={r} fill={`url(#bk-${seed})`} opacity={edge * tw * (0.35 + depth * 0.65)} />;
         })}
       </svg>
     </AbsoluteFill>
@@ -207,8 +209,9 @@ export const Mist: React.FC<{opacity: number; color?: string; y?: number; speed?
       <svg width={1080} height={1920}>
         {new Array(7).fill(0).map((_, i) => {
           const depth = 0.4 + random(`${seed}${i}`) * 0.6;
-          const x = ((random(`${seed}x${i}`) * 1600 + t * speed * depth) % 1600) - 300;
-          return <ellipse key={i} cx={x} cy={y + (random(`${seed}y${i}`) - 0.5) * 260} rx={420 * depth} ry={70 * depth} fill={`rgba(${color},${0.18 + 0.2 * depth})`} />;
+          const x = ((random(`${seed}x${i}`) * 2400 + t * speed * depth) % 2400) - 700;
+          const edge = Math.max(0, Math.min(1, (x + 700) / 500, (1700 - x) / 500));
+          return <ellipse key={i} cx={x} cy={y + (random(`${seed}y${i}`) - 0.5) * 260} rx={420 * depth} ry={70 * depth} fill={`rgba(${color},${(0.18 + 0.2 * depth) * edge})`} />;
         })}
       </svg>
     </AbsoluteFill>
@@ -229,6 +232,21 @@ export const GodRays: React.FC<{opacity: number; cx?: number; cy?: number; color
           const p1 = `${cx + Math.cos(a - w) * len},${cy + Math.sin(a - w) * len}`;
           const p2 = `${cx + Math.cos(a + w) * len},${cy + Math.sin(a + w) * len}`;
           return <polygon key={i} points={`${cx},${cy} ${p1} ${p2}`} fill={`rgba(${color},${0.12 + 0.1 * random(`go${i}`)})`} />;
+        })}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// static star field (2D, no twinkle, no aliasing shimmer)
+export const StarField: React.FC<{opacity: number; maxY?: number}> = ({opacity, maxY = 820}) => {
+  if (opacity <= 0.001) return null;
+  return (
+    <AbsoluteFill style={{opacity}}>
+      <svg width={1080} height={1920}>
+        {new Array(140).fill(0).map((_, i) => {
+          const d = random(`st${i}`);
+          return <circle key={i} cx={random(`sx${i}`) * 1080} cy={Math.pow(random(`sy${i}`), 1.4) * maxY} r={0.9 + d * 1.6} fill="#e6eeff" opacity={0.35 + d * 0.55} />;
         })}
       </svg>
     </AbsoluteFill>

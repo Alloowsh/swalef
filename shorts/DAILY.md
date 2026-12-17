@@ -1,9 +1,14 @@
 # Daily religious short: production procedure
 
-> **Read `shorts/STYLE.md` first. It is the binding visual and production standard:** 60 FPS, cinematic 3D, parallax, kinetic typography, soft SFX.
-> Build each new video the way `project/src/MusaCine.tsx` is built, with the `project/src/cine/common.tsx` toolkit.
+> **Read `shorts/STYLE.md` first. It is the binding standard:**
+> - Film edition, 30 FPS.
+> - Realistic AI plates composited in Remotion.
+> - A QA gate before delivery.
+> - No primitive shapes, and no people or faces.
+>
+> Build each video the way `project/src/MusaFilm.tsx` is built.
 > If anything below conflicts with STYLE.md, STYLE.md wins.
-> The older 30 fps SVG compositions (Main/Ibrahim/Musa) are superseded.
+> All older compositions (Main/Ibrahim/Musa/MusaCine) are superseded.
 
 This is the procedure the daily scheduled task follows to make one new short for the channel
 (Arabic stories of the prophets, from the Quran). It makes exactly one video per run.
