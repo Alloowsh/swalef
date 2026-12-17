@@ -22,3 +22,4 @@ date-palm grove · seashore at dusk · mountain at dawn · Baghdad old street (s
 ## Used (append one line per video)
 2026-12-17 | uthman | white thobe + dark brown bisht with gold trim | heritage room, mashrabiya, oil lanterns, night
 2026-12-17 | yusuf | light grey thobe + red-white shemagh + black agal | mud-brick rooftop at night, starry sky, oil lantern
+2026-12-17 | sulaiman | black thobe + plain white ghutra (no agal) | date-palm grove at golden hour, irrigation channel
