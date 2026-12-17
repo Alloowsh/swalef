@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-12-17:** the owner wants every video like the Uthman one (HeyGen lip-sync, new outfit + place each time); spending credits is OK. Follow NARRATOR.md. The free recipe below is kept only as a fallback when credits run out.
+
 # FREE MODE (owner's order 2026-12-17): spend ZERO credits
 
 Binding until the owner says otherwise. Overrides any paid step in STYLE.md, NARRATOR.md and DAILY.md.
