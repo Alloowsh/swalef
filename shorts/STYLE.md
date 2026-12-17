@@ -50,3 +50,9 @@ The reference implementation is `project/src/MusaFilm.tsx`.
 
 ## Cost note
 Each realistic plate costs about 1,060 ElevenLabs credits (Kling 2.5 turbo, 5 s). A 30 s short needs about 5–6 plates.
+
+## Anti-blink slow motion (mandatory)
+- Never use strong slow-mo (factor > 2) or `fps=30` duplication on 24fps plates — it causes visible pulses/blinks.
+- Recipe: `setpts=F*PTS,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,tmix=frames=5:weights='1 2 3 2 1',trim=start=0.1:duration=(len*F-0.55),setpts=PTS-STARTPTS`, F between 1.0 and 1.9, encode with `-bf 0`, no tpad clones.
+- Dark↔bright crossfades: 1.0s linear. No fade-in from black on a bright first frame.
+- QA: neighbour-frame YDIF ratio must stay < 2 (pulse count ≈ 0).
