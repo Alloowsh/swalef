@@ -1,0 +1,19 @@
+# Titles and captions for every video (always delivered with the video)
+
+Every delivery message MUST include: YouTube title, alternative titles, TikTok caption, hashtags, posting time (YouTube 8 PM, TikTok 9 PM, Baghdad). Add a block here for each new video.
+
+## sulaiman — 2026-12-17
+- YouTube: نملة تكلمت… فتبسّم نبي الله 🐜 #shorts
+- TikTok: نملة صغيرة خافت على قومها والتمست العذر لغيرها… فهل نحن نفعل مثلها؟ 🐜 سورة النمل ١٨-١٩
+- Hashtags: #قصص_الأنبياء #سليمان_عليه_السلام #قصص_القرآن #سورة_النمل #shorts #fyp
+
+## yusuf — 2026-12-17
+- YouTube: طفل رأى 11 كوكبًا يسجدون له… 🌙 #shorts
+- TikTok: طفل صغير رأى أحد عشر كوكبًا والشمس والقمر يسجدون له… ومن هنا بدأت أعظم القصص 🌙 سورة يوسف ٤
+- Hashtags: #قصص_الأنبياء #يوسف_عليه_السلام #قصص_القرآن #shorts #fyp
+
+## uthman — 2026-12-17
+- YouTube: اشترى بئرًا… فكان ثمنها الجنة 💧 #shorts
+- Alt: صحابي اشترى بئر ماء… فبشّره النبي ﷺ بالجنة · أغلى صفقة بالتاريخ… بئر ثمنها الجنة 💧
+- TikTok: المدينة عطشانة، وبئر واحدة صاحبها يبيع ماءها… فاشتراها عثمان بن عفان رضي الله عنه وجعلها للمسلمين ببلاش 💧 مالك اللي تنفقه لله ما يضيع. (رواه البخاري)
+- Hashtags: #عثمان_بن_عفان #قصص_الصحابة #بئر_رومة #صدقة_جارية #قصص_إسلامية #shorts #fyp

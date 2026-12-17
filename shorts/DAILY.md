@@ -7,6 +7,7 @@
 > - No primitive shapes; no people or faces in story plates (only the owner-narrator).
 >
 > **Every video has the owner as narrator (intro + outro), with a new outfit and a new place each time — see `shorts/NARRATOR.md`.**
+> **Every delivery includes the YouTube title (+2 alternatives), TikTok caption and hashtags, and the block is added to `shorts/TITLES.md`.**
 > Build each video the way `project/src/UthmanFilm.tsx` is built.
 > If anything below conflicts with STYLE.md, STYLE.md wins.
 > All older compositions (Main/Ibrahim/Musa/MusaCine) are superseded.
