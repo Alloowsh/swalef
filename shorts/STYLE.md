@@ -6,9 +6,9 @@ The reference implementation is `project/src/MusaFilm.tsx`.
 
 ## Rules that never change
 - **Keep the original narration exactly as recorded.** No replacement, no cuts, no speed change.
-- **Never depict a prophet or a companion**, and never show any face.
+- **Never depict a prophet or a companion**, and never show their faces. The only person allowed on screen is the channel owner as narrator (see NARRATOR.md).
   - Tell the story with nature, light, objects and symbols: the sea, the sky, a staff, fire, a path, a cave.
-  - Generated footage contains **no people, no hands, no faces and no crowds**. Every clip prompt gets a negative prompt that says so.
+  - Story footage (plates) contains **no people, no hands, no faces and no crowds**; the owner-narrator appears only in his own intro/outro shots. Every clip prompt gets a negative prompt that says so.
 - **Check every religious text before using it.** Copy each verse exactly and cite surah and verse. Use only authentic hadith.
 - **No music.** Only quiet natural sound effects, mixed at least 16 dB under the voice.
 - **No primitive geometry in place of real scenes.**
@@ -45,7 +45,7 @@ The reference implementation is `project/src/MusaFilm.tsx`.
 1. **Specs:** 1080×1920, 30/1 fps, yuv420p, h264, aac, 48000 Hz, 2 channels.
 2. **Loudness:** about −14 LUFS integrated, with peak at or below −1 dB.
 3. **Blink and flash detector:** the luma step between any two consecutive frames must be ≤ 6. Any spike fails the video.
-4. **Review sheet:** one frame per narration beat. Check scene realism, legibility, RTL shaping, caption sync, lighting, and that no person or face appears.
+4. **Review sheet:** one frame per narration beat. Check scene realism, legibility, RTL shaping, caption sync, lighting, and that no person or face appears in the story plates (only the owner-narrator in intro/outro).
 5. If anything fails or looks primitive, fix it and render again. Never deliver a failed video.
 
 ## Cost note

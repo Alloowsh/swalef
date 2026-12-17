@@ -4,9 +4,10 @@
 > - Film edition, 30 FPS.
 > - Realistic AI plates composited in Remotion.
 > - A QA gate before delivery.
-> - No primitive shapes, and no people or faces.
+> - No primitive shapes; no people or faces in story plates (only the owner-narrator).
 >
-> Build each video the way `project/src/MusaFilm.tsx` is built.
+> **Every video has the owner as narrator (intro + outro), with a new outfit and a new place each time — see `shorts/NARRATOR.md`.**
+> Build each video the way `project/src/UthmanFilm.tsx` is built.
 > If anything below conflicts with STYLE.md, STYLE.md wins.
 > All older compositions (Main/Ibrahim/Musa/MusaCine) are superseded.
 
