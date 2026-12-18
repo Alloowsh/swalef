@@ -9,6 +9,7 @@ import {YusufFilm, YUSUF_SEC, Y_FPS} from './YusufFilm';
 import {SulaimanFilm, SULAIMAN_SEC, S_FPS} from './SulaimanFilm';
 import {KahfFilm, KAHF_SEC, K_FPS} from './KahfFilm';
 import {KahfToon, KT_SEC, KT_FPS} from './KahfToon';
+import {GhadabSketch, G_SEC, G_FPS} from './GhadabSketch';
 import {MusaFilm, MUSA_FILM_SEC, FILM_FPS} from './MusaFilm';
 export const Root: React.FC = () => (
   <>
@@ -19,6 +20,7 @@ export const Root: React.FC = () => (
     <Composition id="MusaFilm" component={MusaFilm} durationInFrames={Math.round(MUSA_FILM_SEC * FILM_FPS)} fps={FILM_FPS} width={1080} height={1920} />
     <Composition id="UthmanFilm" component={UthmanFilm} durationInFrames={Math.round(UTHMAN_SEC * U_FPS)} fps={U_FPS} width={1080} height={1920} />
     <Composition id="YusufFilm" component={YusufFilm} durationInFrames={Math.round(YUSUF_SEC * Y_FPS)} fps={Y_FPS} width={1080} height={1920} />
+    <Composition id="GhadabSketch" component={GhadabSketch} durationInFrames={Math.round(G_SEC * G_FPS)} fps={G_FPS} width={1080} height={1920} />
     <Composition id="KahfToon" component={KahfToon} durationInFrames={Math.round(KT_SEC * KT_FPS)} fps={KT_FPS} width={1080} height={1920} />
     <Composition id="KahfFilm" component={KahfFilm} durationInFrames={Math.round(KAHF_SEC * K_FPS)} fps={K_FPS} width={1080} height={1920} />
     <Composition id="SulaimanFilm" component={SulaimanFilm} durationInFrames={Math.round(SULAIMAN_SEC * S_FPS)} fps={S_FPS} width={1080} height={1920} />

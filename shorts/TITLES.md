@@ -24,3 +24,9 @@ Every delivery message MUST include: YouTube title, alternative titles, TikTok c
 - TikTok: فتية آمنوا بربهم، هربوا بدينهم إلى كهف… وناموا 309 سنين! 🌙 من حفظ دينه حفظه الله. سورة الكهف ١٩، ٢٥ — شنو اسم كلبهم؟ اكتب بالتعليقات 👇
 - Hashtags: #أصحاب_الكهف #سورة_الكهف #قصص_القرآن #قصص_إسلامية #shorts #fyp
 - Reply to comments: the Quran does not name the dog; any names people give come from non-authenticated reports.
+
+## ghadab — 2026-12-18 (sketch info style)
+- YouTube: مين القوي حقاً؟ 💪 3 خطوات من السنة توقف الغضب #shorts
+- Alt: ليس الشديد بالصرعة… حديث يغير طريقة غضبك · إذا عصبت سوّ هالـ3 أشياء فوراً (من السنة)
+- TikTok: القوي مو الي يغلب الناس… القوي الي يملك نفسه عند الغضب 💡 3 خطوات من السنة: تستعيذ، تسكت، تجلس. (البخاري ٦١١٤ · أبو داود ٤٧٨٢) — أي خطوة راح تجربها؟ 👇
+- Hashtags: #الغضب #السنة_النبوية #حديث #أحاديث_نبوية #معلومات_دينية #shorts #fyp

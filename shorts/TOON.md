@@ -1,5 +1,8 @@
 # Hand-drawn 2D animation — the permanent house style (from 2026-12-18)
 
+> SUPERSEDED the same day by SKETCH.md (owner reference videos). Keep this as a fallback style.
+
+
 The owner asked: every new video is a hand-drawn 2D cartoon. When he sends a new voice recording,
 run the whole pipeline below to the end and deliver the MP4. No need to re-explain.
 Reference video: he said one was attached, but it never arrived. Ask for it once; when it comes, match it.
