@@ -1,5 +1,8 @@
 # Production standard for every religious video: cinematic film edition
 
+> From 2026-12-18 the house style is hand-drawn 2D animation: see TOON.md (it overrides the realistic-film rules below where they conflict).
+
+
 These are the owner's standing instructions (adopted 2026-12-16). They replace the earlier 60fps procedural-3D standard, which the owner rejected as primitive.
 
 The reference implementation is `project/src/MusaFilm.tsx`.
