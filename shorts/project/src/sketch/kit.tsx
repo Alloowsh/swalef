@@ -221,11 +221,12 @@ export const Face: React.FC<{mood: Mood; dark?: boolean; look?: number; blink?: 
 };
 
 // Big-head stick figure. Feet at (x,y). Head radius 82*s.
-export const Figure: React.FC<{x: number; y: number; s: number; tone?: 'white' | 'black'; view?: 'front' | 'back'; mood?: Mood; pose?: Pose; look?: number; blink?: number; bob?: number; children?: React.ReactNode}> = ({
-  x, y, s, tone = 'white', view = 'front', mood = 'neutral', pose = STAND, look = 0, blink = 0, bob = 0, children,
+export const Figure: React.FC<{x: number; y: number; s: number; tone?: 'white' | 'black'; view?: 'front' | 'back'; mood?: Mood; pose?: Pose; look?: number; blink?: number; bob?: number; children?: React.ReactNode; body?: string; head?: React.ReactNode}> = ({
+  x, y, s, tone = 'white', view = 'front', mood = 'neutral', pose = STAND, look = 0, blink = 0, bob = 0, children, body, head,
 }) => {
   const dark = tone === 'black';
-  const fill = dark ? '#141212' : K.white;
+  const skin = dark ? '#141212' : K.white;
+  const fill = body ?? skin;
   const back = view === 'back';
   return (
     <g transform={`translate(${x},${y - bob}) scale(${s})`}>
@@ -237,15 +238,15 @@ export const Figure: React.FC<{x: number; y: number; s: number; tone?: 'white' |
         {/* back arm drawn first when front-facing */}
         {/* torso */}
         <path d="M -38,-385 C -48,-320 -44,-250 -32,-195 L 32,-195 C 44,-250 48,-320 38,-385 C 20,-398 -20,-398 -38,-385 Z" fill={fill} stroke={K.ink} strokeWidth={7} strokeLinejoin="round" />
-        {!dark ? <path d="M 14,-380 C 30,-320 30,-260 22,-205 L 32,-198 C 44,-250 46,-320 38,-385 Z" fill="url(#hatch)" opacity={0.45} /> : null}
+        {!dark && !body ? <path d="M 14,-380 C 30,-320 30,-260 22,-205 L 32,-198 C 44,-250 46,-320 38,-385 Z" fill="url(#hatch)" opacity={0.45} /> : null}
         {/* arms */}
         <LimbG x={-34} y={-372} a={pose.la} l1={92} l2={86} fill={fill} w={20} dark={dark} />
         <LimbG x={34} y={-372} a={pose.ra} l1={92} l2={86} fill={fill} w={20} dark={dark} />
         {children}
         {/* neck + head */}
-        <path d="M -9,-405 L -9,-382 L 9,-382 L 9,-405 Z" fill={fill} stroke={K.ink} strokeWidth={5} />
+        <path d="M -9,-405 L -9,-382 L 9,-382 L 9,-405 Z" fill={skin} stroke={K.ink} strokeWidth={5} />
         <g transform={`translate(0,-488) rotate(${pose.tilt ?? 0})`}>
-          <circle r={84} fill={fill} stroke={K.ink} strokeWidth={7} />
+          <circle r={84} fill={skin} stroke={K.ink} strokeWidth={7} />
           {!dark ? (
             <>
               <circle r={84} fill="url(#headShade)" />
@@ -260,6 +261,7 @@ export const Figure: React.FC<{x: number; y: number; s: number; tone?: 'white' |
           ) : (
             <Face mood={mood} dark={dark} look={look} blink={blink} />
           )}
+          {head}
         </g>
       </g>
     </g>

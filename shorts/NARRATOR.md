@@ -25,3 +25,4 @@ date-palm grove · seashore at dusk · mountain at dawn · Baghdad old street (s
 2026-12-17 | sulaiman | black thobe + plain white ghutra (no agal) | date-palm grove at golden hour, irrigation channel
 2026-12-18 | kahf | beige thobe + dark brown farwa, bareheaded (DRAWN cartoon narrator) | old library of manuscripts, candlelight
 2026-12-18 | ghadab | navy thobe + light-grey cloak with silver trim, bareheaded (sketch narrator) | dark theatre stage under a spotlight
+2026-12-18 | saddam | maroon thobe + camel cloak with gold trim, bareheaded (sketch narrator) | dark history archive with empty picture frames
