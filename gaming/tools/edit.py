@@ -11,6 +11,8 @@ v = next(s for s in o['streams'] if s['codec_type'] == 'video'); n_, d_ = v['r_f
 sfps = round(float(n_) / float(d_))
 fps = int(sys.argv[sys.argv.index('--fps') + 1]) if '--fps' in sys.argv else (60 if sfps >= 59 else 30)
 dur = b - a
+asp = float(sys.argv[sys.argv.index('--aspect') + 1]) if '--aspect' in sys.argv else 0.8
+cx = float(sys.argv[sys.argv.index('--cx') + 1]) if '--cx' in sys.argv else None
 
 # audio hits inside the clip (sharp energy rises)
 pcm = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(a), '-t', str(dur), '-i', src, '-vn', '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], capture_output=True).stdout
@@ -42,13 +44,17 @@ w = dr.textlength(title, font=f, direction='rtl')
 dr.text(((1080 - w) / 2, 70), title, font=f, fill=(255, 210, 31), stroke_width=12, stroke_fill=(10, 10, 10), direction='rtl')
 im.save(f'{tmp}/title.png')
 
-fg_h = 1350  # 4:5 window of the 16:9 frame keeps the action big
+fg_h = int(round(1080 / asp / 2) * 2)  # crop window aspect (w/h); 0.8 = 4:5, 1.0 = square
+W0, H0 = int(v['width']), int(v['height'])
+cw = int(H0 * asp) // 2 * 2
+x0 = int(min(max(0, (cx if cx is not None else W0 / 2) - cw / 2), W0 - cw))
+fg_y = (1920 - fg_h) // 2 + 60
 fc = (
     f"[0:v]fps={fps},split[bgs][fgs];"
     f"[bgs]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=28,eq=brightness=-0.18:saturation=1.2[bg];"
-    f"[fgs]crop=ih*4/5:ih,scale=1080:{fg_h}:flags=lanczos,unsharp=5:5:0.8,"
+    f"[fgs]crop={cw}:{H0}:{x0}:0,scale=1080:{fg_h}:flags=lanczos,unsharp=5:5:0.8,"
     f"scale=w='1080*{zoom}':h='{fg_h}*{zoom}':eval=frame,crop=1080:{fg_h}:'(iw-1080)/2+{shake}':'(ih-{fg_h})/2'[fg];"
-    f"[bg][fg]overlay=0:300[v1];"
+    f"[bg][fg]overlay=0:{fg_y}[v1];"
     f"[1:v]format=rgba[tt];"
     f"[v1][tt]overlay=0:0:shortest=1,format=yuv420p[v]"
 )
