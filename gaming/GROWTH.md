@@ -11,7 +11,7 @@ if channel data is unavailable, ask the owner to connect it.
 4. Score each 0–100: excitement 40, surprise/payoff 30, spread potential (clear in 1 s, loopable, no menus) 30.
 5. Publish only clips scoring ≥ 85. If none reach 85, publish nothing and tell the owner why.
 6. First 2 s = action already happening (cold open), no intro, no logo.
-7. Edit synced to the action: punch-in zoom on hits, small shake on shots/impacts, speed ramp, big Arabic title in the first 2 s, sound kept from the game.
+7. Clean cut at real speed: NO zoom pulses, NO shake, NO slow push, NO slow-motion (owner rejected them 2026-12-19). Big Arabic title in the first 2 s, game sound kept.
 8. Export 1080×1920; 60 fps when the source is 60 fps (never fake 60 from 30), else 30.
 9. Platform titles: YouTube ≤ 60 chars with #shorts; TikTok caption + 3–5 hashtags.
 10. Times: from real audience activity when available; until then YouTube 8 PM / TikTok 9 PM Baghdad.

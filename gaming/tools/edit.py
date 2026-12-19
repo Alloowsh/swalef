@@ -26,8 +26,8 @@ for i in range(3, len(r)):
         hits.append(round(i * 0.05, 2))
 hits = hits[:24]
 kick = '+'.join(f'gte(t,{h})*max(0,1-(t-{h})/0.28)' for h in hits) or '0'
-zoom = f'(1.0+0.025*t/{dur:.2f}+0.09*({kick}))'
-shake = f'(14*({kick})*sin(t*90))'
+zoom = '1'  # owner 2026-12-19: no zoom pulses / slow push — they read as a slowdown
+shake = '0'  # owner 2026-12-19: no shake
 
 # title card (Arabic shaped with raqm); emoji stay in platform titles only, the font has none
 import re
