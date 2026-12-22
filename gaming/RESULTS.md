@@ -16,3 +16,14 @@ Published as drafts awaiting the owner's yes (vidIQ requires approval per post).
 - Zoom pulses, shake and slow push removed (read as slowdown). Both clips re-rendered at real speed.
 - New vidIQ drafts: street f1937d0a (YT 19/12 17:30Z, TT 19:00Z), bank 6f631546 (YT 20/12 17:00Z, TT 19:00Z).
 - Old drafts aba0129a / a3b524a7 are obsolete — never publish them.
+
+## 48h check — 2026-12-22 19:00Z (vidIQ)
+| Short | YouTube (views / likes / comments) | TikTok Venom (views / likes / comments / shares) |
+|---|---|---|
+| Street fight (fcg8wNltgNk / 7721092974720945460) | 379 / 0 / 0 (YouTube last snapshot 2026-12-22 01:33Z; VPH ≈ 1) | 402 / 6 / 0 / 0 |
+| Bank ambush (MEkUhbAOscc / 7721463504888204565) | 984 / 1 / 0 (YouTube last snapshot 2026-12-22 02:19Z; first day VPH ≈ 295) | 210 / 5 / 0 / 0 |
+
+Notes:
+- The bank ambush got about 2.6× the YouTube views of the street fight. It had a hook question and an "opponent didn't see me" angle, and the first 24 h carried it. Both have flatlined since.
+- Zero comments everywhere. The comment-bait questions aren't landing, so the next ones need a direct A/B choice (e.g. "تطلع لو تبقى؟ 👇") instead of an open question.
+- YouTube likes fell from 7 to 1 on the bank ambush (vidIQ snapshot; possibly a correction).
